@@ -1,0 +1,20 @@
+# Environments
+.env
+.env.*
+!.env.example
+
+# Database dumps
+*.sql
+
+# Logs
+*.log
+public_html/*.log
+
+# Archives and backups
+*.zip
+*.rar
+*Copy/
+public_html - Copy/
+public_html/scratch/
+.trash/
+.agent/

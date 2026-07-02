@@ -1,0 +1,3 @@
+# Deny all HTTP access to the migrations directory (T16)
+Order Deny,Allow
+Deny from all

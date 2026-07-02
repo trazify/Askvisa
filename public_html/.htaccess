@@ -1,0 +1,22 @@
+DirectoryIndex landing.php index.php 
+RewriteEngine On
+RewriteRule ^login/b2b/?$ /b2b/login.php [R=301,L,NC]
+RewriteRule ^admin\.php$ https://cps.askvisa.in/ [R=302,L,NC]
+
+# T17: 301 redirects for legacy B2B files (bookmarked / emailed URLs)
+RewriteRule ^partner_access_7f2b\.php$ /b2b/login.php [R=301,L]
+RewriteRule ^process_b2b_login\.php$ /b2b/login.php [R=301,L]
+RewriteRule ^agent_dashboard\.php$ /b2b/crm/dashboard.php [R=301,L]
+RewriteRule ^agent_logout\.php$ /b2b/login.php?loggedout=1 [R=301,L]
+
+Options -Indexes
+
+<FilesMatch "^(\.env($|\.)|config\.php|db\.php|session_hardening\.php|.*\.log|.*\.sql|.*\.bak|.*backup.*\.php|.*debug.*\.php|.*test.*\.php|.*check_db.*\.php|.*temp_db.*\.php|.*toggle_hk_price.*\.php|.*update_hk_price.*\.php|query\.php|.*query_.*\.php|.*OLD.*\.php|.*old.*\.php)$">
+    <IfModule mod_authz_core.c>
+    Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+    Order Allow,Deny
+    Deny from all
+    </IfModule>
+</FilesMatch>
